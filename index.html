@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Admin Cardápio</title>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .webview-container {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #333;
+      font-size: 16px;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading" class="loading">
+    Carregando sistema...
+  </div>
+
+  <div class="webview-container">
+    <iframe
+      id="webview"
+      src="https://script.google.com/macros/s/AKfycbyhNG6VLZYrs7BF1vwRWZeq37aXSut9k54OKpq7SQqwFqjtkPnVya5_XwR8BxulbdK1wA/exec?page=admin-cardapio"
+      allowfullscreen
+      loading="eager"
+    ></iframe>
+  </div>
+
+  <script>
+    const iframe = document.getElementById("webview");
+    const loading = document.getElementById("loading");
+
+    iframe.addEventListener("load", () => {
+      loading.style.display = "none";
+    });
+  </script>
+</body>
+</html>
